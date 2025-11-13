@@ -1,0 +1,707 @@
+-----
+
+## name: vibecoding-prd-builder
+description: Transform vague ideas into clear, achievable PRDs for non-technical builders using AI tools. Iteratively refines scope, validates technical feasibility, and ensures MVPs are shippable by “vibe-coders” using the Plan, Loop, Ship methodology.
+
+# Vibecoding PRD Builder
+
+This skill helps you transform rough ideas into clear Product Requirements Documents (PRDs) that can actually be built by non-technical folks using AI coding tools. Think of this as your guide from “I have an idea” to “I know exactly what to build first.”
+
+## When to Use This Skill
+
+Use this skill when:
+
+- You have an app idea but don’t know where to start
+- You need to scope an MVP (Minimum Viable Product - the simplest version that works)
+- You’re a non-technical builder using tools like Bolt, Cursor, or Replit
+- You want to avoid the “Doom Loop” of overscoping and getting stuck
+- You need to break a big idea into buildable chunks
+
+## The Vibecoding Philosophy
+
+This skill follows three core principles:
+
+1. **Plan What You Want** - Answer the 5 fundamental questions before writing code
+1. **Build Features in Short Loops** - Break it down, build one thing, test it, move forward
+1. **Ship Early, Learn Fast** - Get it live and learn from real usage
+
+## How This Skill Works
+
+Claude will guide you through an iterative conversation that:
+
+- Starts at low certainty (1-10%) about your project
+- Asks targeted questions to increase certainty
+- Tracks what’s clear vs. unclear in internal thinking
+- Validates that your MVP is achievable by a non-technical builder
+- Produces a final PRD when certainty reaches 90%+
+
+## Initial Discovery Questions
+
+When you start, Claude will ask these four critical questions:
+
+### 1. What’s your build environment?
+
+- **Online tool** (like Bolt.new, Replit, Lovable, Orchids.app) - builds in browser, no setup
+- **Local IDE** (like Cursor, Windsurf, VS Code) - more control, needs some setup
+
+### 2. Where will you host this?
+
+- **Built-in hosting** (Bolt/Replit includes free hosting)
+- **Netlify/Vercel** (free tier, easy deploys)
+- **Other** (we’ll help you choose)
+
+### 3. What are your must-have features?
+
+- The 3-5 core things your app MUST do
+- Everything else can wait for v2
+
+### 4. What capabilities matter most?
+
+- Does it need to store data long-term?
+- Does it need user accounts/login?
+- Does it need to connect to other services (APIs)?
+- Does it need to send emails or notifications?
+
+## The Iterative Process
+
+Claude will work through this in thinking blocks, tracking:
+
+```
+<thinking>
+Current Certainty: 35%
+
+Clear (High Certainty):
+- User wants to build a landing page with email signup
+- Using Bolt.new (online tool)
+- Needs to store emails in a database
+
+Unclear (Needs Questions):
+<question1>Do they want to send confirmation emails to subscribers?</question1>
+<question2>Should the landing page have multiple sections or just one hero + form?</question2>
+<question3>Do they have existing branding/colors or want AI to suggest?</question3>
+
+Technical Feasibility for Non-Technical Builder:
+✅ Landing page - Very achievable in Bolt
+✅ Email signup form - Straightforward
+⚠️  Database - Need to confirm: Supabase (easy) vs. custom backend (harder)
+</thinking>
+```
+
+As Claude learns more, certainty increases:
+
+```
+<thinking>
+Current Certainty: 75%
+
+Clear (High Certainty):
+- Landing page with hero section, features list, and signup form
+- Using Bolt.new with Supabase for database
+- No confirmation emails (keeping it simple for MVP)
+- Clean, modern design (AI-suggested colors)
+- Host on Netlify (free tier)
+
+Still Unclear:
+<question1>What happens after someone signs up? Success message? Redirect?</question1>
+<question2>Do you want to see the list of subscribers somewhere (admin panel)?</question2>
+
+Technical Feasibility Assessment:
+✅ All components are vibe-coder friendly
+✅ Supabase has visual interface - no SQL needed
+✅ Bolt → Netlify deploy is one-click
+⚠️  Admin panel would add complexity - recommend v2 unless critical
+</thinking>
+```
+
+## Scope Validation: The “Can a Vibe-Coder Build This?” Test
+
+Before finalizing the PRD, Claude validates against these criteria:
+
+### ✅ GREEN LIGHT - Vibe-Coder Friendly
+
+- Uses visual builders or AI coding tools
+- Clear, single-purpose components
+- Standard patterns (login, forms, lists, buttons)
+- Free or cheap tools available
+- Deploy process is mostly automated
+
+### ⚠️  YELLOW LIGHT - Possible with Guidance
+
+- Might need to copy/paste some config
+- Requires connecting 2-3 services
+- Some trial-and-error expected
+- Will need to follow tutorials for specific steps
+
+### 🛑 RED LIGHT - Too Complex for MVP
+
+- Requires writing backend logic from scratch
+- Needs complex database relationships
+- Real-time features (like chat)
+- Payment processing
+- Advanced security requirements
+
+If your MVP hits red lights, Claude will suggest simplifications.
+
+## ASCII System Diagrams
+
+Claude will explain architecture using simple ASCII diagrams:
+
+### Example: Landing Page Data Flow
+
+```
+┌─────────────────────────────────────────┐
+│  USER BROWSER                           │
+│  (Landing Page)                         │
+│                                         │
+│  [Name Input] [Email Input] [Submit]   │
+└────────────────┬────────────────────────┘
+                 │
+                 │ 1. User clicks Submit
+                 │
+                 ▼
+┌─────────────────────────────────────────┐
+│  FRONTEND VALIDATION                    │
+│  (Checks email format, required fields) │
+└────────────────┬────────────────────────┘
+                 │
+                 │ 2. If valid, send to API
+                 │
+                 ▼
+┌─────────────────────────────────────────┐
+│  API ENDPOINT                           │
+│  POST /api/subscribe                    │
+│  (Receives: {name, email})              │
+└────────────────┬────────────────────────┘
+                 │
+                 │ 3. Save to database
+                 │
+                 ▼
+┌─────────────────────────────────────────┐
+│  DATABASE (Supabase)                    │
+│  Table: subscribers                     │
+│  Columns: id, name, email, created_at   │
+└────────────────┬────────────────────────┘
+                 │
+                 │ 4. Return success/error
+                 │
+                 ▼
+┌─────────────────────────────────────────┐
+│  USER BROWSER                           │
+│  Shows "Thanks for subscribing!" ✓      │
+└─────────────────────────────────────────┘
+```
+
+## The Final PRD Structure
+
+When certainty reaches 90%+, Claude produces a PRD with:
+
+### 1. PROJECT OVERVIEW
+
+- **What**: One-sentence description
+- **Who**: Target user
+- **Why**: Problem being solved
+- **Success Metric**: How you’ll know it works
+
+### 2. TECHNICAL SETUP
+
+- **Build Tool**: (e.g., Bolt.new)
+- **Hosting**: (e.g., Netlify)
+- **Database**: (e.g., Supabase) - if needed
+- **Other Services**: (e.g., Email API) - if needed
+
+```
+TECH STACK DIAGRAM:
+
+┌──────────┐    ┌──────────┐    ┌──────────┐
+│  Bolt    │───▶│ Netlify  │    │ Supabase │
+│ (Build)  │    │ (Host)   │◀───│   (DB)   │
+└──────────┘    └──────────┘    └──────────┘
+     │                                │
+     └────────────────────────────────┘
+          API calls during runtime
+```
+
+### 3. CORE FEATURES (The MVP Loop Plan)
+
+Broken into buildable loops:
+
+**Loop 1: Build the Landing Page**
+
+- What: Create the HTML/CSS layout
+- Why first: See something working immediately
+- Success: Page loads locally with all sections visible
+- Vibe-Coder Notes: Use Bolt’s prompt like “Create a modern landing page with hero section, features list, and email signup form”
+
+**Loop 2: Add Form Functionality**
+
+- What: Make the signup form collect and validate data
+- Why second: Core functionality without backend complexity yet
+- Success: Form shows error messages for invalid emails, success message for valid ones
+- Vibe-Coder Notes: Tell Bolt to “Add client-side validation to the form”
+
+**Loop 3: Connect Database**
+
+- What: Wire up Supabase to store emails
+- Why third: Backend complexity comes after UI works
+- Success: Submitted emails appear in Supabase dashboard
+- Vibe-Coder Notes: Follow Supabase quickstart to get API keys, then tell Bolt to “Connect form to Supabase subscribers table”
+
+**Loop 4: Deploy Live**
+
+- What: Push to Netlify and get a real URL
+- Why last: Deploy the full working version
+- Success: Anyone with the link can sign up and data saves
+- Vibe-Coder Notes: Use Netlify’s GitHub integration or drag-and-drop deploy
+
+### 4. USER FLOW
+
+```
+USER JOURNEY MAP:
+
+Start
+  │
+  ▼
+[Lands on page]
+  │
+  ├─▶ Reads headline ───────▶ Not interested ──▶ Leaves
+  │                             (That's ok!)
+  ▼
+[Scrolls through features]
+  │
+  ├─▶ Still not convinced ───▶ Leaves
+  │                             (Also ok!)
+  ▼
+[Decides to sign up]
+  │
+  ▼
+[Fills out name + email]
+  │
+  ├─▶ Invalid email ──▶ Sees error ──▶ Fixes it ──┐
+  │                                                │
+  ▼◀───────────────────────────────────────────────┘
+[Clicks Submit]
+  │
+  ▼
+[Sees success message] ✓
+  │
+  ▼
+End (They're in your database!)
+```
+
+### 5. DATA MODEL
+
+For any database needs, show tables simply:
+
+```
+DATABASE: Supabase
+
+Table: subscribers
+┌──────────────┬──────────┬─────────────────────┐
+│ Column       │ Type     │ Notes               │
+├──────────────┼──────────┼─────────────────────┤
+│ id           │ uuid     │ Auto-generated      │
+│ name         │ text     │ Required            │
+│ email        │ text     │ Unique, required    │
+│ created_at   │ timestamp│ Auto-set to "now"   │
+└──────────────┴──────────┴─────────────────────┘
+
+RELATIONSHIPS: None (it's just one table!)
+
+WHY THIS IS SIMPLE:
+- One table = easy to understand
+- No joins or complex queries needed
+- Supabase creates this visually (no SQL!)
+```
+
+### 6. POTENTIAL ISSUES & FIXES
+
+Common problems and solutions:
+
+**Issue 1: Duplicate Email Signups**
+
+- What happens: Someone tries to sign up twice
+- How to handle: Show friendly error “You’re already subscribed!”
+- Technical: Add “unique” constraint to email column in Supabase
+
+**Issue 2: Spam Signups**
+
+- What happens: Bots might submit fake emails
+- MVP approach: Live with it for now, add captcha in v2
+- Why wait: Captcha adds complexity, see if it’s a real problem first
+
+**Issue 3: Lost Supabase API Keys**
+
+- What happens: If keys leak, someone could access your database
+- Prevention: Keep them in environment variables (not in code)
+- Recovery: Regenerate keys in Supabase dashboard
+
+### 7. OUT OF SCOPE (v2 Ideas)
+
+Explicitly list what NOT to build yet:
+
+- Email confirmation messages
+- Admin dashboard to view subscribers
+- Export to CSV feature
+- Custom branded emails
+- Integration with email marketing tools
+- Multiple signup forms on different pages
+
+**Why wait?**: These are all good ideas, but the MVP goal is “prove people will sign up.” Add features after you have users.
+
+### 8. DEFINITION OF DONE
+
+Your MVP is complete when:
+
+- ✅ Page loads at a public URL
+- ✅ Someone can submit name + email
+- ✅ Valid submissions save to database
+- ✅ Invalid emails show error message
+- ✅ Success message appears after signup
+- ✅ You can see subscriber list in Supabase
+
+NOT required for MVP:
+
+- ❌ Perfect design
+- ❌ Mobile optimization (nice to have, not blocking)
+- ❌ Analytics tracking
+- ❌ Confirmation emails
+
+## Key Principles & Patterns
+
+### Principle 1: One Feature Per Loop
+
+Don’t try to build the whole app at once. Each loop should have ONE clear outcome that you can test.
+
+**Bad loop**: “Build the frontend, backend, database, and deploy”
+**Good loop**: “Build the landing page layout and confirm it loads locally”
+
+### Principle 2: Frontend Before Backend
+
+Get something visual working first. It’s motivating and helps clarify what data you actually need.
+
+**Flow:**
+
+```
+1. Static page (no data) ──▶ 2. Fake data (hardcoded) ──▶ 3. Real backend
+```
+
+### Principle 3: Test Each Loop Immediately
+
+After every loop, manually test what you built:
+
+- Did it work?
+- Did it break something that worked before?
+- What needs fixing?
+
+### Principle 4: Use Managed Services
+
+For vibe-coders, managed services are your friend:
+
+**Use These** (Managed/Easy):
+
+- ✅ Supabase (database with visual UI)
+- ✅ Netlify/Vercel (one-click hosting)
+- ✅ Resend/SendGrid (email APIs with dashboards)
+- ✅ Clerk/Auth0 (login without building it yourself)
+
+**Avoid These** (Requires More Setup):
+
+- ❌ Raw PostgreSQL (need to manage server)
+- ❌ Custom Docker containers
+- ❌ Building your own auth system
+- ❌ Self-hosted anything
+
+### Principle 5: Accept AI’s Non-Determinism
+
+AI tools sometimes give different results for the same prompt. That’s ok!
+
+**When that happens:**
+
+- Try rephrasing your prompt to be more specific
+- Show the AI examples of what you want
+- Test the output and ask for fixes iteratively
+
+**Example prompt evolution:**
+
+```
+❌ "Add a form" (too vague)
+⚠️  "Add a signup form" (better, but incomplete)
+✅ "Add a signup form with two fields: name (text input) and email (email input), 
+   plus a submit button. Style it to match the existing page design."
+```
+
+## Common Jargon Explained
+
+When technical terms are needed, Claude explains them simply:
+
+**API (Application Programming Interface)**
+
+- Think of it like a waiter at a restaurant
+- Your frontend (the customer) asks for something
+- The API (waiter) takes the request to the backend (kitchen)
+- The API brings back the response (food)
+
+**Database**
+
+- Like a spreadsheet that your app uses
+- Stores data permanently (even when app restarts)
+- Organized into tables (like tabs in Excel)
+- Example: “subscribers” table with rows for each person
+
+**Environment Variables**
+
+- Secret values that your app needs but shouldn’t be in the code
+- Like keeping your house key separate from a note that says your address
+- Examples: database passwords, API keys
+- Stored in hosting platform settings, not in your code files
+
+**Deploy**
+
+- Taking your app from your computer to a public URL
+- Like moving from cooking in your kitchen to opening a restaurant
+- After deploying, anyone with the link can use your app
+
+**Frontend**
+
+- Everything the user sees and clicks
+- HTML (structure), CSS (style), JavaScript (behavior)
+- Runs in the user’s browser
+
+**Backend**
+
+- Code that runs on a server (not user’s computer)
+- Handles things like saving to database, processing payments
+- Users never see this code directly
+
+**MVP (Minimum Viable Product)**
+
+- The simplest version that solves the core problem
+- Bare minimum features to test if the idea works
+- Example: Landing page with email signup (not full app with dashboard, analytics, etc.)
+
+## Example Interaction Flow
+
+Here’s what a complete PRD session looks like:
+
+**User**: “I want to build a landing page where people can sign up for my newsletter”
+
+**Claude**:
+
+```
+<thinking>
+Current Certainty: 5%
+
+Initial Info:
+- Wants: Landing page with newsletter signup
+- Don't know: Build tool, hosting, any backend needs, design preferences
+
+Need to ask foundational questions first.
+</thinking>
+
+Great! Let's turn that idea into a buildable plan. I need to understand your setup first:
+
+**Question 1: Are you using an online tool or local IDE?**
+- Online tools (Bolt.new, Replit, Lovable) - no installation, build in browser
+- Local IDEs (Cursor, Windsurf, VS Code) - more control, requires setup
+
+Which sounds better for you?
+```
+
+**User**: “I’ll use Bolt.new”
+
+**Claude**:
+
+```
+<thinking>
+Current Certainty: 15%
+
+Clear:
+- Tool: Bolt.new (online, beginner-friendly)
+- Feature: Newsletter signup form
+
+Still need:
+<question1>Where to host the site?</question1>
+<question2>Does newsletter signup need to save emails somewhere?</question2>
+<question3>Do they want to send emails to subscribers or just collect addresses?</question3>
+</thinking>
+
+Perfect! Bolt.new is great for this. Quick follow-ups:
+
+**Question 2: Where would you like to host your landing page?**
+Bolt.new can deploy directly to Netlify (free tier, super easy). Sound good?
+
+**Question 3: Newsletter emails - what do you need?**
+a) Just collect email addresses (store them somewhere to export later)
+b) Automatically send welcome emails when someone signs up
+c) Full email marketing setup (campaigns, scheduling, etc.)
+
+Let me know which fits your MVP!
+```
+
+**User**: “Netlify is fine. Just collect emails, I’ll handle sending newsletters manually for now.”
+
+**Claude**:
+
+```
+<thinking>
+Current Certainty: 45%
+
+Clear:
+- Tool: Bolt.new
+- Hosting: Netlify (free tier)
+- Feature: Collect emails only (no automatic sending)
+- Scope: MVP approach, manual newsletter handling
+
+Still need:
+<question1>Database choice - recommend Supabase (easy visual setup)</question1>
+<question2>Must-have features for the page itself (hero section, features list, testimonials, etc.)?</question2>
+<question3>Any specific design preferences or let AI choose modern/clean style?</question3>
+
+Technical Feasibility Check:
+✅ Landing page in Bolt - Easy
+✅ Form with validation - Easy  
+✅ Netlify deploy - Easy (built into Bolt)
+✅ Store emails - Need database (Supabase recommended)
+⚠️  User hasn't confirmed database choice yet
+</thinking>
+
+Great, we're keeping the MVP focused! To store those emails, I recommend **Supabase** (free tier, has a visual interface so no SQL needed). You'll be able to see your subscriber list in a dashboard. Work for you?
+
+Also, what should the landing page include?
+- Hero section (headline + signup form)?
+- Features list?
+- About section?
+- Something else?
+
+Tell me your top 3 must-haves and we'll keep it simple!
+```
+
+**User**: “Supabase works. Just need a hero section with headline, short description, and the signup form. That’s it.”
+
+**Claude**:
+
+```
+<thinking>
+Current Certainty: 85%
+
+Clear:
+- Tool: Bolt.new
+- Hosting: Netlify
+- Database: Supabase  
+- Features: Hero section (headline, description, signup form)
+- Scope: Very focused MVP, no extra fluff
+
+Still need:
+<question1>What happens after successful signup? (Success message? Thank you page?)</question1>
+<question2>What's the newsletter topic/what should headline say?</question2>
+
+Technical Feasibility Check:
+✅ Everything is vibe-coder friendly
+✅ Single page = simple
+✅ One form = straightforward
+✅ Standard tech stack for beginners
+
+This is a perfect MVP scope! Just need a couple final details.
+</thinking>
+
+Perfect MVP scope! Crystal clear and totally achievable. Two final questions:
+
+**Question 1: After someone signs up, what should happen?**
+- Show a success message on the page ("Thanks! You're subscribed!")
+- Redirect to a thank you page
+- Something else?
+
+**Question 2: What's your newsletter about?**
+I'll use this to suggest a headline. Example: "Weekly AI tips" → Headline: "Get AI insights delivered weekly"
+
+Once I have these, I'll create your full PRD with the exact prompts to give Bolt!
+```
+
+**User**: “Just show a success message. It’s about web development tips for beginners.”
+
+**Claude**:
+
+```
+<thinking>
+Current Certainty: 95%
+
+ALL CLEAR:
+- Tool: Bolt.new (online builder)
+- Hosting: Netlify (free)
+- Database: Supabase (free tier)
+- Page: Single hero section
+- Content: Web dev tips for beginners
+- Form: Name + Email
+- After submit: Success message (no redirect)
+- MVP: Just collection, no automated emails
+
+Technical Validation:
+✅ Bolt.new handles frontend perfectly
+✅ Supabase setup is visual (vibe-coder friendly)
+✅ Netlify deploy is one-click from Bolt
+✅ No complex backend logic needed
+✅ Single page = easy to manage
+✅ Standard form validation = built-in
+
+READY TO GENERATE FULL PRD
+</thinking>
+
+Perfect! I've got everything I need. Here's your complete PRD...
+```
+
+[Claude would then provide the full PRD following the structure outlined earlier]
+
+## Tips for Success
+
+### 1. Start Even Simpler Than You Think
+
+Your first instinct will be to add features. Resist! The MVP should feel almost embarrassingly simple.
+
+**Ask yourself**: “If I removed this feature, would the core idea still work?”
+
+- If yes → Remove it (add in v2)
+- If no → Keep it (it’s core)
+
+### 2. Test After Every Loop
+
+Don’t wait until everything is “done” to test. Test after each loop:
+
+- Loop 1 done → Does the page load? ✓
+- Loop 2 done → Does the form validate? ✓
+- Loop 3 done → Do submissions save to database? ✓
+- Loop 4 done → Can I access it via public URL? ✓
+
+### 3. Use the “5 Minutes Rule”
+
+If you’ve been stuck on the same issue for 5 minutes without progress:
+
+- Stop and ask Claude for help
+- Share the error message
+- Explain what you tried
+
+Don’t waste hours debugging alone!
+
+### 4. Keep a “Wins Log”
+
+After each loop, write down:
+
+- What you built
+- What worked
+- What you learned
+
+This builds confidence and helps you see progress.
+
+### 5. Ship Before It’s Perfect
+
+Your MVP will be rough. That’s the point! Get it live and improve based on real feedback, not imagined problems.
+
+-----
+
+## Ready to Start?
+
+To begin your PRD, tell Claude:
+
+1. Your app idea (even if it’s vague!)
+1. Answer: “Are you using an online tool like Bolt.new or a local IDE like Cursor?”
+1. Let Claude guide you through the rest!
+
+Remember: The goal isn’t to build the perfect app. It’s to build something that works, fast, and learn from it. Let’s go! 🚀
